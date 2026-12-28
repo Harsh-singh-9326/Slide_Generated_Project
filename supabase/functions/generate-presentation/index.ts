@@ -147,7 +147,7 @@ serve(async (req) => {
       );
     }
 
-    const geminiApiKey = "AIzaSyD5jNyxXaWZFDL9r3NgpTJcl-5FSujLXOY";
+    const geminiApiKey = Deno.env.get("GEMINI_API_KEY") ?? "";
     if (!geminiApiKey) {
       return new Response(
         JSON.stringify({ error: 'Gemini API key not configured' }),
